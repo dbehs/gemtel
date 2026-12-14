@@ -303,11 +303,10 @@
               <th>Байршил</th>
               <th>Зэрэглэл</th>
               <th>Гэмтэл ба засварын тайлбар</th>
-              <th>Төлөв</th>
-              </tr>
+                           </tr>
           </thead>
           <tbody id="tableBody">
-            <tr><td colspan="6" class="muted">Ачаалж байна...</td></tr>
+            <tr><td colspan="5" class="muted">Ачаалж байна...</td></tr>
           </tbody>
         </table>
       </div>
@@ -443,7 +442,7 @@
       const tbody = el("tableBody");
 
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="muted">Бүртгэл олдсонгүй.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="muted">Бүртгэл олдсонгүй.</td></tr>`;
         return;
       }
 
