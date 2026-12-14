@@ -236,19 +236,7 @@
       <div class="stat-card">
         <div class="stat-label">Нийт бүртгэл</div>
         <div class="stat-value" id="statTotal">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Шинэ гэмтэл</div>
-        <div class="stat-value" style="color:var(--danger)" id="statNew">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Засварлаж байгаа</div>
-        <div class="stat-value" style="color:var(--warning)" id="statProgress">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Засаж дууссан</div>
-        <div class="stat-value" style="color:var(--success)" id="statDone">0</div>
-      </div>
+          </div>
     </div>
 
     <!-- Шинэ гэмтэл бүртгэх -->
@@ -296,11 +284,7 @@
       <h2>Бүртгэлийн жагсаалт</h2>
       <div class="filters">
         <input id="searchInput" placeholder="Код, нэр, байршил, тайлбараар хайх..." />
-        <select id="statusFilter">
-          <option value="">Бүх төлөв</option>
-          <option value="Шинэ">Шинэ</option>
-          <option value="Засварлаж байгаа">Засварлаж байгаа</option>
-          <option value="Дууссан">Дууссан</option>
+   
         </select>
         <select id="priorityFilter">
           <option value="">Бүх зэрэглэл</option>
@@ -435,18 +419,15 @@
 
     function renderStats() {
       el("statTotal").textContent = allItems.length;
-      el("statNew").textContent = allItems.filter(i => i.status === "Шинэ").length;
-      el("statProgress").textContent = allItems.filter(i => i.status === "Засварлаж байгаа").length;
-      el("statDone").textContent = allItems.filter(i => i.status === "Дууссан").length;
-    }
+         }
 
     function getFilteredItems() {
       const q = el("searchInput").value.trim().toLowerCase();
-      const st = el("statusFilter").value;
+     
       const pr = el("priorityFilter").value;
 
       return allItems.filter(item => {
-        if (st && item.status !== st) return false;
+       
         if (pr && item.priority !== pr) return false;
         if (q) {
           const hay = [item.id, item.code, item.name, item.location, item.description, item.reporter, item.repairNote]
