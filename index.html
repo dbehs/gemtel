@@ -465,11 +465,7 @@
             <div>${esc(item.description)}</div>
             ${item.repairNote ? `<div class="muted" style="margin-top:4px;"><strong>Засвар:</strong> ${esc(item.repairNote)}</div>` : ""}
           </td>
-          <td>
-            <span class="badge ${statusClass(item.status)}">${esc(item.status)}</span>
-            ${item.updatedAt ? `<div class="muted" style="margin-top:4px;">${esc(item.updatedAt)}</div>` : ""}
-          </td>
-          </tr>
+                   </tr>
       `).join("");
     }
 
