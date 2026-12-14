@@ -487,10 +487,7 @@
             <span class="badge ${statusClass(item.status)}">${esc(item.status)}</span>
             ${item.updatedAt ? `<div class="muted" style="margin-top:4px;">${esc(item.updatedAt)}</div>` : ""}
           </td>
-          <td>
-            <button class="btn-secondary btn-sm" onclick="openEdit('${esc(item.id)}')">Засах</button>
-          </td>
-        </tr>
+          </tr>
       `).join("");
     }
 
