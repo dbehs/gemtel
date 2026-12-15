@@ -41,7 +41,8 @@
       box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
       text-align: center;
     }
-    .login-box h1 { font-size: 1.3rem; margin-bottom: 6px; }
+    .login-logo { height: 56px; width: auto; margin-bottom: 12px; }
+    .login-box h1 { font-size: 1.2rem; margin-bottom: 6px; }
     .login-box p { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
     .login-box input {
       width: 100%;
@@ -63,9 +64,16 @@
       gap: 12px;
       margin-bottom: 18px;
     }
-    header 
-    <img src="./logo.png" alt="Logo" style="height: 40px; width: auto;" />
-    h1 { font-size: 1.4rem; }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-logo {
+      height: 40px;
+      width: auto;
+    }
+    header h1 { font-size: 1.35rem; }
     .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     /* Товчнууд */
@@ -82,7 +90,6 @@
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-secondary { background: #e2e8f0; color: var(--text); }
     .btn-secondary:hover { background: #cbd5e1; }
-    .btn-sm { padding: 5px 10px; font-size: 0.82rem; }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
 
     /* Статистик карт */
@@ -152,7 +159,7 @@
     th { background: #f8fafc; color: #475569; font-weight: 600; white-space: nowrap; }
     tr:hover td { background: #f8fafc; }
 
-    /* Төлөв ба зэрэглэлийн тэмдэг */
+    /* Зэрэглэлийн тэмдэг */
     .badge {
       display: inline-block;
       padding: 3px 8px;
@@ -161,10 +168,6 @@
       font-weight: 600;
       white-space: nowrap;
     }
-    .st-new { background: #fee2e2; color: #b91c1c; }
-    .st-progress { background: #fef3c7; color: #b45309; }
-    .st-done { background: #dcfce7; color: #15803d; }
-
     .pr-high { background: #fee2e2; color: #991b1b; }
     .pr-mid { background: #e0f2fe; color: #075985; }
     .pr-low { background: #f1f5f9; color: #475569; }
@@ -178,32 +181,6 @@
     .msg-error { background: #fee2e2; color: #991b1b; }
     .msg-ok { background: #dcfce7; color: #166534; }
 
-    /* Засварлах цонх (Modal) */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-    .modal {
-      background: var(--card);
-      width: 100%;
-      max-width: 460px;
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
-    }
-    .modal h3 { margin-bottom: 12px; font-size: 1.05rem; }
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 14px;
-    }
     .muted { color: var(--muted); font-size: 0.82rem; }
   </style>
 </head>
@@ -211,6 +188,7 @@
 
   <!-- Нэвтрэх хэсэг -->
   <div id="loginView" class="login-box">
+    <img src="./logo.png" alt="Logo" class="login-logo" onerror="this.style.display='none'" />
     <h1>"ДБЭХС" ТӨХК-Тоноглолын гэмтлийн бүртгэл</h1>
     <p>Нэвтрэхийн тулд нууц кодоо оруулна уу</p>
     <div id="loginError" class="msg msg-error hidden"></div>
@@ -221,7 +199,10 @@
   <!-- Үндсэн програм -->
   <div id="appView" class="container hidden">
     <header>
-      <h1>"ДБЭХС" ТӨХК-Тоноглолын гэмтлийн бүртгэл</h1>
+      <div class="header-brand">
+        <img src="./logo.png" alt="Logo" class="header-logo" onerror="this.style.display='none'" />
+        <h1>"ДБЭХС" ТӨХК-Тоноглолын гэмтлийн бүртгэл</h1>
+      </div>
       <div class="header-actions">
         <button id="refreshBtn" class="btn-secondary">Шинэчлэх</button>
         <button id="exportBtn" class="btn-secondary">Excel (CSV) татах</button>
@@ -236,7 +217,7 @@
       <div class="stat-card">
         <div class="stat-label">Нийт бүртгэл</div>
         <div class="stat-value" id="statTotal">0</div>
-          </div>
+      </div>
     </div>
 
     <!-- Шинэ гэмтэл бүртгэх -->
@@ -284,8 +265,6 @@
       <h2>Бүртгэлийн жагсаалт</h2>
       <div class="filters">
         <input id="searchInput" placeholder="Код, нэр, байршил, тайлбараар хайх..." />
-   
-        </select>
         <select id="priorityFilter">
           <option value="">Бүх зэрэглэл</option>
           <option value="Яаралтай">Яаралтай</option>
@@ -303,7 +282,7 @@
               <th>Байршил</th>
               <th>Зэрэглэл</th>
               <th>Гэмтэл ба засварын тайлбар</th>
-                           </tr>
+            </tr>
           </thead>
           <tbody id="tableBody">
             <tr><td colspan="5" class="muted">Ачаалж байна...</td></tr>
@@ -313,32 +292,7 @@
     </div>
   </div>
 
-  <!-- Төлөв өөрчлөх цонх -->
-  <div id="editModal" class="modal-backdrop hidden">
-    <div class="modal">
-      <h3 id="modalTitle">Төлөв шинэчлэх</h3>
-      <input type="hidden" id="editId" />
-      <div class="form-group" style="margin-bottom:10px;">
-        <label for="editStatus">Засварын төлөв</label>
-        <select id="editStatus">
-          <option value="Шинэ">Шинэ</option>
-          <option value="Засварлаж байгаа">Засварлаж байгаа</option>
-          <option value="Дууссан">Дууссан</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="editNote">Засварын тайлбар / Хийгдсэн ажил</label>
-        <textarea id="editNote" placeholder="Сольсон сэлбэг, авсан арга хэмжээ..."></textarea>
-      </div>
-      <div class="modal-actions">
-        <button type="button" id="cancelEditBtn" class="btn-secondary">Болих</button>
-        <button type="button" id="saveEditBtn" class="btn-primary">Хадгалах</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    // 1-р алхамд авсан Google Apps Script Web App URL-ээ энд хуулна уу:
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzF7UO6jm6NYZ3jMXEnqmAxLH3I3zCnehUxdHI8AIQi4AXj5ISN5hNYbMGQwiHVh63-/exec";
 
     let currentPin = sessionStorage.getItem("fault_app_pin") || "";
@@ -362,12 +316,6 @@
       setTimeout(() => box.classList.add("hidden"), 4500);
     }
 
-    function statusClass(s) {
-      if (s === "Дууссан") return "st-done";
-      if (s === "Засварлаж байгаа") return "st-progress";
-      return "st-new";
-    }
-
     function priorityClass(p) {
       if (p === "Яаралтай") return "pr-high";
       if (p === "Бага") return "pr-low";
@@ -375,17 +323,6 @@
     }
 
     async function loadData(isLoginAttempt = false) {
-      if (SCRIPT_URL.includes("ЭНД_APPS_SCRIPT")) {
-        const msg = "Эхлээд index.html дотор SCRIPT_URL хаягаа оруулна уу.";
-        if (isLoginAttempt) {
-          el("loginError").textContent = msg;
-          el("loginError").classList.remove("hidden");
-        } else {
-          showMsg(msg, true);
-        }
-        return false;
-      }
-
       try {
         const res = await fetch(`${SCRIPT_URL}?pin=${encodeURIComponent(currentPin)}`);
         const data = await res.json();
@@ -418,15 +355,13 @@
 
     function renderStats() {
       el("statTotal").textContent = allItems.length;
-         }
+    }
 
     function getFilteredItems() {
       const q = el("searchInput").value.trim().toLowerCase();
-     
       const pr = el("priorityFilter").value;
 
       return allItems.filter(item => {
-       
         if (pr && item.priority !== pr) return false;
         if (q) {
           const hay = [item.id, item.code, item.name, item.location, item.description, item.reporter, item.repairNote]
@@ -465,7 +400,7 @@
             <div>${esc(item.description)}</div>
             ${item.repairNote ? `<div class="muted" style="margin-top:4px;"><strong>Засвар:</strong> ${esc(item.repairNote)}</div>` : ""}
           </td>
-                   </tr>
+        </tr>
       `).join("");
     }
 
@@ -549,60 +484,18 @@
       }
     });
 
-    // Төлөв засах цонх
-    window.openEdit = function(id) {
-      const item = allItems.find(i => i.id === id);
-      if (!item) return;
-      el("editId").value = item.id;
-      el("modalTitle").textContent = `${item.id} — ${item.code}`;
-      el("editStatus").value = item.status || "Шинэ";
-      el("editNote").value = item.repairNote || "";
-      el("editModal").classList.remove("hidden");
-    };
-
-    el("cancelEditBtn").addEventListener("click", () => el("editModal").classList.add("hidden"));
-
-    el("saveEditBtn").addEventListener("click", async () => {
-      const btn = el("saveEditBtn");
-      btn.disabled = true;
-      btn.textContent = "Хадгалж байна...";
-
-      try {
-        const res = await postToSheet({
-          action: "update",
-          id: el("editId").value,
-          status: el("editStatus").value,
-          repairNote: el("editNote").value
-        });
-
-        if (res.ok) {
-          el("editModal").classList.add("hidden");
-          await loadData();
-          showMsg("Төлөвийг амжилттай шинэчиллээ.");
-        } else {
-          showMsg(res.error || "Шинэчлэхэд алдаа гарлаа.", true);
-        }
-      } catch (err) {
-        showMsg("Холболтын алдаа гарлаа.", true);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Хадгалах";
-      }
-    });
-
     // Хайлт ба шүүлтүүр
     el("searchInput").addEventListener("input", renderTable);
-    el("statusFilter").addEventListener("change", renderTable);
     el("priorityFilter").addEventListener("change", renderTable);
 
-    // Excel (CSV) татах — Монгол үсэг эвдрэхгүйн тулд UTF-8 BOM нэмсэн
+    // Excel (CSV) татах
     el("exportBtn").addEventListener("click", () => {
       const rows = getFilteredItems();
-      const headers = ["ID", "Огноо", "Код", "Нэр", "Байршил", "Зэрэглэл", "Гэмтлийн тайлбар", "Бүртгэсэн", "Төлөв", "Засварын тайлбар", "Шинэчилсэн"];
+      const headers = ["ID", "Огноо", "Код", "Нэр", "Байршил", "Зэрэглэл", "Гэмтлийн тайлбар", "Бүртгэсэн", "Засварын тайлбар", "Шинэчилсэн"];
       const csvCell = (v) => `"${String(v || "").replace(/"/g, '""')}"`;
       const lines = [
         headers.map(csvCell).join(","),
-        ...rows.map(r => [r.id, r.date, r.code, r.name, r.location, r.priority, r.description, r.reporter, r.status, r.repairNote, r.updatedAt].map(csvCell).join(","))
+        ...rows.map(r => [r.id, r.date, r.code, r.name, r.location, r.priority, r.description, r.reporter, r.repairNote, r.updatedAt].map(csvCell).join(","))
       ];
       const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
@@ -613,7 +506,7 @@
       URL.revokeObjectURL(url);
     });
 
-    // Хэрэв өмнө нь нэвтэрсэн бол шууд ачаалах
+    // Өмнө нь нэвтэрсэн бол шууд ачаалах
     if (currentPin) {
       loadData(true).then(ok => {
         if (ok) {
